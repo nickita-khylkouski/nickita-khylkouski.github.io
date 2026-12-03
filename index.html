@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -49,18 +48,63 @@
   .gallery-heavy .photos figure:nth-child(2) img, .gallery-heavy .photos figure:nth-child(4) img { object-position: center 25%; }
   .gallery-heavy .photos:not(.single) figure:last-child img { width: auto; max-width: 100%; height: 150px; margin: 0 auto; object-fit: contain; background: transparent; }
   .photos.single img { height: auto; max-height: 235px; object-fit: contain; background: transparent; }
-  .photos.single video { display: block; width: 100%; height: auto; max-height: 240px; object-fit: contain; margin: 0 auto; }
-  .entry.hobbies { grid-template-columns: minmax(0, 1fr) 200px; }
-  .entry.hobbies .photos.single img { max-height: 190px; }
+  .photos.single video { display: block; width: 100%; height: auto; max-height: 240px; object-fit: contain; margin: 0 auto; background: #f4f4f4; }
+  .entry.hobbies { grid-template-columns: minmax(0, 1fr) 340px; }
+  .entry.hobbies .photos img { height: 220px; object-fit: cover; object-position: center 40%; }
+  .entry.hobbies .photos figure:last-child img { object-position: center 25%; }
   .entry.yc .photos.single a { display: block; height: 250px; overflow: hidden; }
   .entry.yc .photos.single img { height: 250px; max-height: none; object-fit: cover; object-position: center; transform: scale(1.08); }
   .photos figcaption { color: #555; font: 12px/1.25 Arial, sans-serif; margin-top: 4px; }
+  .entry .copy { min-width: 0; }
+  .lesson { margin-top: 9px; }
+  .tagline { margin: 0 0 6px; }
+  .entry.grant { padding: 10px 0 8px; }
+  .entry.grant ul { margin-bottom: 6px; }
+  .entry.yc h3.sub { margin-top: 18px; }
+  .entry.peak { padding-bottom: 12px; }
+
+  /* Side quests (native <details> accordion) */
+  .entry.quests { display: block; }
+  .quests-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .quests-head h3 { margin: 0; }
+  .quests-controls { font: 13px/1.4 Arial, sans-serif; color: #555; }
+  .quests-controls button { border: 0; background: none; padding: 0; color: #174ea6; font: inherit; text-decoration: underline; cursor: pointer; }
+  .quests-controls button:hover { color: #0b2d66; }
+
+  .quest-list { border-bottom: 1px solid #e2e2e2; }
+  details.quest { border-top: 1px solid #e2e2e2; }
+  details.quest > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 4px;
+    user-select: none;
+  }
+  details.quest > summary::-webkit-details-marker { display: none; }
+  details.quest > summary:hover { background: #fafafa; }
+  .quest-main { min-width: 0; }
+  .quest-arrow { display: inline-block; width: 14px; font-family: Arial, sans-serif; font-size: 12px; color: #666; transition: transform .12s ease; }
+  details.quest[open] .quest-arrow { transform: rotate(90deg); color: #174ea6; }
+  .quest-hook { color: #444; }
+  .quest-tag { flex: 0 0 auto; font: 12px/1.3 Arial, sans-serif; color: #666; white-space: nowrap; }
+  .quest-body { padding: 4px 0 16px 18px; }
+  .quest-body .mrow { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; margin: 8px 0 0; }
+  .quest-body .mrow.text-only { display: block; }
+  .quest-body .photos.single img,
+  .quest-body .photos.single video { max-height: 240px; margin: 0 auto; }
+  .quest-body .photos.single img.shot,
+  .quest-body .photos.single video.shot { border: 1px solid #d8d8d8; background: #111; }
+  .quest-body .photos.single img.portrait-shot { max-height: 300px; width: auto; max-width: 100%; border: 1px solid #d8d8d8; }
+  .quest-body .photos.single figure + figure { margin-top: 10px; }
+
   @media (max-width: 760px) {
     body { padding: 18px; font-size: 16px; }
     h1 { font-size: 32px; }
     .intro, .entry, .entry.reverse, .entry.gallery-heavy { display: flex; flex-direction: column; gap: 12px; }
     .intro { margin-bottom: 12px; }
-    .intro .back { order: 0; }
     .entry { padding: 15px 0 22px; }
     .intro .copy { order: 1; }
     .intro .photos { order: 2; }
@@ -70,48 +114,12 @@
     .peak-story > div + div { margin-top: 20px; }
     .entry.yc .photos.single a, .entry.yc .photos.single img { height: 200px; }
     .entry.gallery-heavy .photos:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  .back { display: inline-block; margin-bottom: 14px; font: 14px/1.4 Arial, sans-serif; }
-  .page-note { max-width: 740px; margin: 12px 0 22px; color: #444; }
-  .detail { margin: 14px 0 2px; padding: 13px 16px; border: 1px solid #cbd5e1; border-left: 4px solid #174ea6; background: #f7f9fc; }
-  .detail p { margin: 0; }
-  .detail strong { color: #183b72; }
-  .detail .label { margin-bottom: 12px; color: #536477; font: 12px/1.3 Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
-  .save-state { float: right; text-transform: none; letter-spacing: 0; }
-  .note-row { display: block; margin-top: 10px; }
-  .note-row strong { display: block; margin-bottom: 5px; font-size: 15px; }
-  .note-row textarea { display: block; width: 100%; min-height: 80px; box-sizing: border-box; padding: 9px 10px; resize: vertical; border: 1px solid #aebccc; border-radius: 0; background: white; color: #171717; font: 16px/1.42 Georgia, 'Times New Roman', serif; }
-  .note-row textarea:focus { outline: 2px solid #174ea6; outline-offset: 1px; }
-  .note-row textarea:disabled { background: #eef1f5; }
-  .backup { margin: 0 0 20px; font: 14px/1.4 Arial, sans-serif; }
-  .backup button { border: 1px solid #174ea6; border-radius: 0; padding: 7px 11px; color: #174ea6; background: white; font: inherit; cursor: pointer; }
-  .backup button:hover, .backup button:focus { background: #e9f0fb; }
-  .backup span { display: block; margin-top: 7px; color: #555; }
-  .entry .copy { min-width: 0; }
-  @media (max-width: 760px) { .detail { padding: 12px; } }
-
-  .lesson { margin-top: 9px; }
-  .tagline { margin: 0 0 6px; }
-  .entry.grant { padding: 10px 0 8px; }
-  .entry.grant ul { margin-bottom: 6px; }
-  .entry.yc h3.sub { margin-top: 18px; }
-  .entry.peak { padding-bottom: 12px; }
-  .candidate-panel { margin: 16px 0; padding: 12px 15px; background: #f4f4f4; border-left: 3px solid #777; }
-  .candidate-title { font: bold 13px/1.4 Arial, sans-serif; color: #3f3f3f; }
-  .candidate-panel ol { margin: 8px 0 0; padding-left: 23px; font-size: 15px; }
-  .candidate-panel li + li { margin-top: 7px; }
-  .detail { background: #fff; border-left-color: #174ea6; }
-
-  .entry.math { display: block; }
-  .mrow { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: center; margin: 14px 0; }
-  .mrow.flip { grid-template-columns: minmax(0, 1fr) 260px; }
-  .mrow.flip .photos { grid-column: 2; grid-row: 1; }
-  .mrow.flip ul { grid-column: 1; grid-row: 1; }
-  .mrow .photos.single img { max-height: 240px; margin: 0 auto; }
-  @media (max-width: 760px) {
-    .mrow, .mrow.flip { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
-    .mrow ul { order: 0; } .mrow .photos { order: 1; max-width: 450px; }
+    details.quest > summary { flex-direction: column; gap: 2px; }
+    .quest-tag { padding-left: 18px; }
+    .quest-body { padding: 4px 0 14px 10px; }
+    .quest-body .mrow { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+    .quest-body .mrow ul { order: 0; }
+    .quest-body .mrow .photos { order: 1; max-width: 450px; }
   }
 </style>
 <link href="https://nickita.org/" rel="canonical"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nickita Khylkouski","url":"https://nickita.org/","sameAs":["https://github.com/nickita-khylkouski","https://www.linkedin.com/in/nickita-khy/","https://x.com/BitsByNick","https://www.youtube.com/@nickitakhy"]}</script>
@@ -147,6 +155,7 @@
 <p>Later Peak findings paid up to roughly <strong>$30,000</strong> and uncovered <strong>active intrusions by third parties</strong> that were referred to the FBI.</p></div>
 </div>
 </section>
+
 <section class="entry yc grant">
 <div class="copy">
 <h3>YC Fellows</h3>
@@ -163,6 +172,7 @@
 <figure><a href="/photos/web/yc-fellows-sign.jpg"><img alt="Nickita and his brother beside the Y Combinator sign" loading="lazy" src="/photos/web/yc-fellows-sign.jpg"/></a><figcaption>At Y Combinator</figcaption></figure>
 </div>
 </section>
+
 <section class="entry">
 <div class="copy">
 <h3>Replit</h3>
@@ -175,6 +185,7 @@
 <figure><a href="/photos/web/replit-office.jpg"><img alt="At Replit" loading="lazy" src="/photos/web/replit-office.jpg"/></a><figcaption>At Replit</figcaption></figure>
 </div>
 </section>
+
 <section class="entry">
 <div class="copy">
 <h3>Cerebral Valley / AI Valley</h3>
@@ -190,11 +201,12 @@
 <figure><a href="/photos/web/founders-conversation.jpg"><img alt="Nickita talking with other founders at YC Fellows Demo Day" loading="lazy" src="/photos/web/founders-conversation.jpg"/></a><figcaption>At YC Fellows Demo Day</figcaption></figure>
 </div>
 </section>
+
 <section class="entry gallery-heavy">
 <div class="copy">
 <h3>Hackathons</h3>
 <ul>
-<li><strong>2nd place, $10K</strong> — <a href="https://events.ycombinator.com/HacktheStackathon">YC Hack the Stackathon</a>. I scraped the data and built a model to rank 7,000+ hackers. It predicted 1st and 3rd before judging. We came 2nd, and it missed us.</li>
+<li><strong>2nd place, $10K</strong> - <a href="https://events.ycombinator.com/HacktheStackathon">YC Hack the Stackathon</a>. I scraped the data and built a model to rank 7,000+ hackers. It predicted 1st and 3rd before judging. We came 2nd, and it missed us.</li>
 <li><strong>Audience Favorite</strong> - <a href="https://alif.build/tournament">Alif × Replit World’s Greatest Tournament</a>. Found vulnerabilities in oil ships in Venezuela and Nigeria and reported them within 36 hours. <a href="https://www.youtube.com/watch?v=TTQQvY6XSnQ&amp;t=22066s">Watch our presentation</a>.</li>
 <li><strong>Winner</strong> - <a href="https://blog.agihouse.org/posts/ai-x-healthcare-pre-event-guide">AGI House AI4Healthcare</a>, <a href="https://cua.ai/hackathon">cua.ai Computer-Use Agents Hackathon</a>, <a href="https://replicate.com/blog/kontext-hackathon">Replicate Hackathon</a>, <a href="https://stupidhackathon.com/">Dumb Hackathon</a>, Single Shot Hackathon, <a href="https://www.omi.me/blogs/events/omihacks-2025-hackathon">AGI House × Omi</a>, <a href="https://www.hackforsocialimpact.com/">Hack for Social Impact</a>.</li>
 <li class="lesson">A live demo beats explaining what we built.</li></ul>
@@ -209,41 +221,219 @@
 <figure><a href="/photos/web/photo-5314b0f494959b53.jpg"><img alt="At the national security hackathon" loading="lazy" src="/photos/web/photo-5314b0f494959b53.jpg"/></a><figcaption>At the national security hackathon</figcaption></figure>
 </div>
 </section>
-<section class="entry math">
-<div class="copy">
-<h3>Projects</h3>
-<ul>
-<li><strong>x86-64 web server.</strong> Wrote a web server in x86-64 assembly for the <a href="https://github.com/arjaythedev/multicore-server-challenge/blob/main/LEADERBOARD.md">multicore server challenge</a>. It holds 130,000 users on 8 cores: #2 of 84 on the leaderboard.</li></ul>
-<div class="mrow flip">
-<div class="photos single"><figure><a href="https://nickita.org/polytrack-tas/"><video aria-label="All 17 PolyTrack TAS racing lines drawing themselves at 10x speed" autoplay loop muted playsinline preload="metadata" poster="/photos/web/polytrack-tas.jpg" src="/photos/web/polytrack-tas.mp4"></video></a><figcaption>All 17 PolyTrack TAS runs, 10x speed</figcaption></figure></div>
-<ul><li><strong>PolyTrack TAS.</strong> Patched 2 bytes of the physics engine in <a href="https://www.kodub.com/apps/polytrack">PolyTrack</a> (racing game) → 2x faster.</li>
-<li>Hill climber quits a try once it falls further behind than any run has ever recovered from → 1.3x more tries/min.</li>
-<li>Reuses moves that just won → 66% of the gains from 2% of the compute.</li>
-<li>Beat the world record on all 17 tracks, by <span style="white-space:nowrap">13–130 ms</span> → <a href="https://nickita.org/polytrack-tas/">TAS leaderboard</a>, <a href="https://github.com/nickita-khylkouski/polytrack-tas">GitHub</a>.</li></ul>
+
+<section class="entry quests" id="side-quests">
+<div class="quests-head">
+  <h3>Side quests</h3>
+  <div class="quests-controls">Click any row for photos &amp; details · <button type="button" id="toggle-all">Expand all</button></div>
 </div>
-<div class="mrow">
-<div class="photos single"><figure><a href="/mc/"><video aria-label="Flying through the Minecraft YouTube title map, lighting up one topic at a time: 100 Days, Mob battles, Bed Wars, Hermitcraft and more" autoplay loop muted playsinline preload="metadata" poster="/photos/web/mc-youtube-tour.jpg" src="/photos/web/mc-youtube-tour.mp4"></video></a><figcaption>Flying through the title map, one topic at a time</figcaption></figure></div>
-<ul><li><strong>Minecraft YouTube map.</strong> Mapped 487K Minecraft YouTube videos from 523 channels three ways (title, description, thumbnail). <a href="/mc/">Map</a>, <a href="https://github.com/nickita-khylkouski/mc-titles">GitHub</a>.</li>
-<li>Squeezing 512 dims into 2 still keeps 82% of each video's 12 nearest neighbours inside its closest 1% of the map.</li>
-<li>YouTube allows mid-roll ads at 8:00+, so in 2024 a video was 15x more likely to run 8:00&ndash;8:29 than 7:30&ndash;7:59. Before mid-2020 the cutoff and the pile-up were both at 10:00.</li></ul>
-</div>
-<div class="mrow flip">
-<div class="photos single"><figure><a href="/drug-map/"><video aria-label="501K drug reviews in 3D, zooming into the middle where each colour is a smaller cluster" autoplay loop muted playsinline preload="metadata" poster="/photos/drug-reviews-film.jpg" src="/photos/drug-reviews-film.mp4"></video></a><figcaption>501K drug reviews in 3D, zooming into the clusters</figcaption></figure></div>
-<ul><li><strong>Drug review map.</strong> Embedded 501K drug reviews with the drug names hidden. <a href="/drug-map/">Map</a>.</li>
-<li>Patients find good side effects before scientists do. Of 367 surprise benefits reviewers flagged, 66 (18%) got a paper later, vs 6.7% for the same benefit on other drugs. The median gap was 8.5 years.</li>
-<li>Example: lorcaserin users wrote about fewer hot flashes in 2014. The first study on it came out in 2020.</li></ul>
-</div>
-<ul>
-<li><strong>DateGuesser.</strong> May 24th, 2022 was a Tuesday. Give me any date and I'll tell you its weekday. I built <a href="/date/">DateGuesser</a> around the Doomsday algorithm.</li>
-<li><strong>Four Digits.</strong> Saw <a href="https://x.com/swyx/status/2113098033705664650">Scott Wu</a> (Cognition co-founder) make any four-digit number from 8 cards with + − × ÷, plus <a href="https://x.com/GuangyuRobert/status/2114097996229214684">Robert Yang's breakdown</a>, so I built <a href="/four-digits/">Four Digits</a> to learn it. 98% of hands are solvable, and dividing down by your biggest card cracks 98% of them vs 30% for subtracting a product. <a href="/four-digits/practice">Practice here</a>.</li></ul>
-<div class="mrow">
-<div class="photos single"><figure><a href="https://github.com/nickita-khylkouski/flatlander"><video aria-label="Flatlander: a 3D world viewed through a 2D slice" autoplay loop muted playsinline preload="metadata" poster="/photos/web/flatlander-rotate.jpg" src="/photos/web/flatlander-rotate.mp4"></video></a><figcaption>Flatlander: a 3D world viewed through a 2D slice</figcaption></figure></div>
-<ul><li><strong>Flatlander and Boids.</strong> Built <a href="https://github.com/nickita-khylkouski/BoidDynamics">Boids</a>, a 2D and 3D flocking simulator, and <a href="https://github.com/nickita-khylkouski/flatlander">Flatlander</a>, a 3D world seen through one 2D slice. Give me five minutes and I'll make 4D make sense to you.</li></ul>
-</div>
-<ul>
-<li>I try to prove cool math things for fun. Working on my own math theorem right now. GPT-5.6 Pro, Opus 5.5, GPT-6 Pro, GPT-6.1 Pro, and Astra couldn't solve it either.</li></ul>
+
+<div class="quest-list">
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>Hacked my own Tonal</strong> - <span class="quest-hook">subscription cost $60/mo</span></span>
+      <span class="quest-tag">screenshot</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/photos/web/tonal-offline-ui.png"><img class="portrait-shot" alt="Real Tonal touchscreen UI running offline on Nickita's profile with the weight dial unlocked" loading="lazy" src="/photos/web/tonal-offline-ui.png"/></a>
+            <figcaption>Real dumped Tonal Android APK running offline on my profile</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Tonal charges $60/mo for pro just to use the machine I already own.</li>
+          <li>Hacked it, got a shell, got root, and made it so I could edit the UI.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>PolyTrack TAS</strong> - <span class="quest-hook">beat the world record on all 17 tracks</span></span>
+      <span class="quest-tag">video · screenshot · code</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/polytrack-tas/"><video aria-label="All 17 PolyTrack TAS racing lines drawing themselves at 10x speed" loop muted playsinline preload="none" poster="/photos/web/polytrack-tas.jpg" src="/photos/web/polytrack-tas.mp4"></video></a>
+            <figcaption>All 17 PolyTrack TAS runs, 10x speed</figcaption>
+          </figure>
+          <figure>
+            <a href="/photos/web/polytrack-world-number-one.png"><img class="shot" alt="PolyTrack Summer 1 finish screen showing 00:22.096 and 1st place world record" loading="lazy" src="/photos/web/polytrack-world-number-one.png"/></a>
+            <figcaption>Summer 1 world #1 finish (00:22.096, -0.413s)</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Patched 2 bytes of the physics engine in <a href="https://www.kodub.com/apps/polytrack">PolyTrack</a> (racing game) → 2x faster.</li>
+          <li>Hill climber quits a try once it falls further behind than any run has ever recovered from → 1.3x more tries/min.</li>
+          <li>Reuses moves that just won → 66% of the gains from 2% of the compute.</li>
+          <li>Beat the world record on all 17 tracks, by <span style="white-space:nowrap">13–130 ms</span> → <a href="/polytrack-tas/">TAS leaderboard</a>, <a href="https://github.com/nickita-khylkouski/polytrack-tas">GitHub</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>x86-64 web server</strong> - <span class="quest-hook">holding 190,000 users on just 8 cores</span></span>
+      <span class="quest-tag">video · leaderboard</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow text-only">
+        <ul>
+          <li>Wrote a web server in raw x86-64 assembly for Arjay's <a href="https://github.com/arjaythedev/multicore-server-challenge/blob/main/LEADERBOARD.md">multicore server challenge</a> (<a href="https://www.youtube.com/watch?v=TIyvOtGjnzc&amp;t=639s">featured at 10:39 in the video breakdown</a>).</li>
+          <li>Reached <strong>190,000 concurrent users on 8 cores</strong> (#8 overall on the final leaderboard; earlier iteration was #2 of 84 at 130,000).</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>Drug review map</strong> - <span class="quest-hook">patients predict good side effects 8.5 years before studies do</span></span>
+      <span class="quest-tag">video · interactive map</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/drug-map/"><video aria-label="501K drug reviews in 3D, zooming into the middle where each colour is a smaller cluster" loop muted playsinline preload="none" poster="/photos/drug-reviews-film.jpg" src="/photos/drug-reviews-film.mp4"></video></a>
+            <figcaption>501K drug reviews in 3D, zooming into the clusters</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Embedded 501K drug reviews with the drug names hidden. <a href="/drug-map/">Map</a> · <a href="https://github.com/nickita-khylkouski/drug-map">GitHub</a>.</li>
+          <li>Patients find good side effects before scientists do. Of 367 surprise benefits reviewers flagged, 66 (18%) got a paper later, vs 6.7% for the same benefit on other drugs. The median gap was 8.5 years.</li>
+          <li>Example: lorcaserin users wrote about fewer hot flashes in 2014. The first study on it came out in 2020.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>Minecraft YouTube map</strong> - <span class="quest-hook">487K videos mapped, catching a 15x pile-up at the 8:00 ad cutoff</span></span>
+      <span class="quest-tag">video · interactive map</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/mc/"><video aria-label="Flying through the Minecraft YouTube title map, lighting up one topic at a time: 100 Days, Mob battles, Bed Wars, Hermitcraft and more" loop muted playsinline preload="none" poster="/photos/web/mc-youtube-tour.jpg" src="/photos/web/mc-youtube-tour.mp4"></video></a>
+            <figcaption>Flying through the title map, one topic at a time</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Mapped 487K Minecraft YouTube videos from 523 channels three ways (title, description, thumbnail). <a href="/mc/">Map</a> · <a href="https://github.com/nickita-khylkouski/mc-titles">GitHub</a>.</li>
+          <li>Squeezing 512 dims into 2 still keeps 82% of each video's 12 nearest neighbours inside its closest 1% of the map.</li>
+          <li>YouTube allows mid-roll ads at 8:00+, so in 2024 a video was 15x more likely to run 8:00&ndash;8:29 than 7:30&ndash;7:59. Before mid-2020 the cutoff and the pile-up were both at 10:00.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>Krillion bot</strong> - <span class="quest-hook">#1 in Puffer Party (1,827 Elo)</span></span>
+      <span class="quest-tag">screenshot</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/photos/web/krillion-rating-1450.png"><img class="shot" alt="Real Krillion Puffer Party lobby screenshot showing Nickita and rating 1450 on the climb up to 1827 Elo" loading="lazy" src="/photos/web/krillion-rating-1450.png"/></a>
+            <figcaption>Real krillion.io/party screenshot on the climb up (later hit 1,827 Elo overnight)</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Built an automated <a href="https://krillion.io/party">Krillion Puffer Party</a> player after manual browser control kept timing out around 1,235 Elo.</li>
+          <li>Reverse-engineered the answer catalog, WebSocket room loop (<code>party.krillion.io</code>), and duplicate tracking across rounds.</li>
+          <li>Climbed from 1,144 → 1,450 → 1,704 → <strong>1,827 Elo</strong> on the ranked ladder.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>IronHeart (Hearts bot)</strong> - <span class="quest-hook">trying to hit #1 on the PlayOK Hearts leaderboard</span></span>
+      <span class="quest-tag">video · code</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="/photos/web/ironheart-gameplay.mp4"><video class="shot" aria-label="IronHeart v5 Chrome extension auto-playing live Hearts at 3x speed with live move EVs" loop muted playsinline preload="none" poster="/photos/web/ironheart-gameplay.jpg" src="/photos/web/ironheart-gameplay.mp4"></video></a>
+            <figcaption>IronHeart auto-playing live Hearts (3x speed)</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Built <a href="https://github.com/nickita-khylkouski/ironheart">IronHeart</a> to try to hit #1 on the <a href="https://www.playok.com/en/hearts/">PlayOK</a> Hearts leaderboard.</li>
+          <li>Wrote a Hearts engine in Rust and trained models to evaluate hands and play live in the browser.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>CatanZero (Catan bot)</strong> - <span class="quest-hook">teaching an AI Catan from scratch on 48 H100s</span></span>
+      <span class="quest-tag">code</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow text-only">
+        <ul>
+          <li>Built <a href="https://github.com/nickita-khylkouski/catan-zero-public">CatanZero</a>, an AlphaZero-style self-play bot for two-player Catan.</li>
+          <li>Wrote a fast Rust game simulator so it could play millions of games against itself without peeking at hidden hands, trained across H100 and B200 GPUs.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>DateGuesser &amp; Four Digits</strong> - <span class="quest-hook">give me any date and I'll tell you the weekday in my head</span></span>
+      <span class="quest-tag">playable demos</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow text-only">
+        <ul>
+          <li><strong>DateGuesser.</strong> May 24th, 2022 was a Tuesday. Give me any date and I'll tell you its weekday. Built <a href="/date/">DateGuesser</a> around the Doomsday algorithm.</li>
+          <li><strong>Four Digits.</strong> Saw <a href="https://x.com/swyx/status/2113098033705664650">Scott Wu</a> (Cognition co-founder) make any four-digit number from 8 cards with + − × ÷, plus <a href="https://x.com/GuangyuRobert/status/2114097996229214684">Robert Yang's breakdown</a>, so I built <a href="/four-digits/">Four Digits</a> to learn it. 98% of hands are solvable, and dividing down by your biggest card cracks 98% of them vs 30% for subtracting a product. <a href="/four-digits/practice">Practice here</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="quest">
+    <summary>
+      <span class="quest-main"><span class="quest-arrow">▸</span><strong>Flatlander, Boids &amp; open math theorem</strong> - <span class="quest-hook">a 4D visualizer and a math theorem AI still can't prove</span></span>
+      <span class="quest-tag">video · math</span>
+    </summary>
+    <div class="quest-body">
+      <div class="mrow">
+        <div class="photos single">
+          <figure>
+            <a href="https://github.com/nickita-khylkouski/flatlander"><video aria-label="Flatlander: a 3D world viewed through a 2D slice" loop muted playsinline preload="none" poster="/photos/web/flatlander-rotate.jpg" src="/photos/web/flatlander-rotate.mp4"></video></a>
+            <figcaption>Flatlander: a 3D world viewed through a 2D slice</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Built <a href="https://github.com/nickita-khylkouski/BoidDynamics">Boids</a>, a 2D and 3D flocking simulator, and <a href="https://github.com/nickita-khylkouski/flatlander">Flatlander</a>, a 3D world seen through one 2D slice. Give me five minutes and I'll make 4D make sense to you.</li>
+          <li>I try to prove cool math things for fun. Working on my own math theorem right now. GPT-5.6 Pro, Opus 5.5, GPT-6 Pro, GPT-6.1 Pro, and Astra couldn't solve it either.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
 </div>
 </section>
+
 <section class="entry hobbies">
 <div class="copy">
 <h3>Hobbies</h3>
@@ -253,10 +443,12 @@
 <li>DJing.</li>
 </ul>
 </div>
-<div aria-label="DJing photo" class="photos single">
-<figure><a href="/photos/web/djing.jpg"><img alt="Nickita DJing at a mixer" loading="lazy" src="/photos/web/djing.jpg"/></a></figure>
+<div aria-label="Hobbies photos" class="photos">
+<figure><a href="/photos/web/nk-lifts.jpg"><img alt="Nickita at the gym" loading="lazy" src="/photos/web/nk-lifts.jpg"/></a><figcaption>NK Lifts</figcaption></figure>
+<figure><a href="/photos/web/djing.jpg"><img alt="Nickita DJing at a mixer" loading="lazy" src="/photos/web/djing.jpg"/></a><figcaption>DJing</figcaption></figure>
 </div>
 </section>
+
 <section class="entry no-photos">
 <div class="copy">
 <h3>Open source</h3>
@@ -265,5 +457,27 @@
 </ul>
 </div>
 </section>
+
+<script>
+  const quests = [...document.querySelectorAll('details.quest')];
+  const toggleBtn = document.getElementById('toggle-all');
+  function syncToggleLabel() {
+    const allOpen = quests.every(d => d.open);
+    toggleBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  }
+  quests.forEach(d => {
+    d.addEventListener('toggle', () => {
+      d.querySelectorAll('video').forEach(v => {
+        if (d.open) { v.play().catch(() => {}); } else { v.pause(); }
+      });
+      syncToggleLabel();
+    });
+  });
+  toggleBtn.addEventListener('click', () => {
+    const next = !quests.every(d => d.open);
+    quests.forEach(d => { d.open = next; });
+    syncToggleLabel();
+  });
+</script>
 </body>
 </html>
